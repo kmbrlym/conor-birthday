@@ -1,0 +1,431 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #4a90e2;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.birthday-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+}
+
+.title {
+    font-size: 3em;
+    color: #2563eb;
+    margin-bottom: 10px;
+    animation: bounce 1s ease-in-out;
+}
+
+.name {
+    font-size: 2.5em;
+    color: #1e40af;
+    margin-bottom: 30px;
+    animation: bounce 1s ease-in-out 0.2s both;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.candle-container {
+    position: relative;
+    margin: 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 250px;
+}
+
+.cake {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* Bottom layer of cake */
+.cake::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 280px;
+    height: 100px;
+    background: #ff6b9d;
+    border-radius: 15px 15px 0 0;
+    box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.2),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+}
+
+/* Top layer of cake */
+.cake::after {
+    content: '';
+    position: absolute;
+    bottom: 80px;
+    width: 200px;
+    height: 80px;
+    background: #ff8fab;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 
+        0 6px 12px rgba(0, 0, 0, 0.15),
+        inset 0 -2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+.frosting {
+    position: absolute;
+    background: #fff;
+    border-radius: 50px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+}
+
+/* Bottom layer frosting - main strip */
+.frosting-bottom {
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 25px;
+}
+
+/* Bottom layer frosting - decorations */
+.frosting-bottom-deco:nth-of-type(2) {
+    bottom: 98px;
+    left: 30px;
+    width: 50px;
+    height: 20px;
+}
+
+.frosting-bottom-deco:nth-of-type(3) {
+    bottom: 98px;
+    right: 30px;
+    width: 50px;
+    height: 20px;
+}
+
+/* Top layer frosting */
+.frosting-top {
+    bottom: 155px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 20px;
+    z-index: 3;
+}
+
+.candle {
+    position: absolute;
+    bottom: 155px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 60px;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+    z-index: 10;
+}
+
+.candle:hover {
+    transform: scale(1.05);
+}
+
+.wax {
+    width: 30px;
+    height: 60px;
+    background: #ff9999;
+    border-radius: 15px 15px 8px 8px;
+    box-shadow: 
+        inset -3px 0 5px rgba(255, 255, 255, 0.5),
+        inset 3px 0 5px rgba(0, 0, 0, 0.1),
+        0 4px 12px rgba(255, 107, 107, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.wax::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 15px 15px 0 0;
+}
+
+.wax::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+}
+
+.wick {
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3px;
+    height: 12px;
+    background: #333;
+    border-radius: 2px;
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+.flame {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 18px;
+    height: 28px;
+    background: #ff9800;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.4s infinite alternate;
+    box-shadow: 
+        0 0 15px rgba(255, 152, 0, 0.9),
+        0 0 30px rgba(255, 152, 0, 0.7),
+        0 0 45px rgba(255, 107, 0, 0.5),
+        0 0 60px rgba(255, 69, 0, 0.3);
+    filter: blur(0.5px);
+    z-index: 11;
+}
+
+.flame.extinguished {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+    transition: all 0.5s ease;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1) rotate(-3deg);
+        height: 28px;
+        width: 18px;
+    }
+    25% {
+        transform: translateX(-50%) scale(1.05) rotate(1deg);
+        height: 30px;
+        width: 16px;
+    }
+    50% {
+        transform: translateX(-50%) scale(0.95) rotate(-1deg);
+        height: 26px;
+        width: 20px;
+    }
+    75% {
+        transform: translateX(-50%) scale(1.08) rotate(2deg);
+        height: 29px;
+        width: 17px;
+    }
+    100% {
+        transform: translateX(-50%) scale(1.1) rotate(3deg);
+        height: 31px;
+        width: 19px;
+    }
+}
+
+.spark {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: #ffeb3b;
+    border-radius: 50%;
+    animation: sparkle 1.2s infinite;
+    box-shadow: 0 0 4px rgba(255, 235, 59, 0.8);
+}
+
+.spark:nth-child(1) {
+    top: -8px;
+    left: 4px;
+    animation-delay: 0s;
+}
+
+.spark:nth-child(2) {
+    top: -12px;
+    right: 4px;
+    animation-delay: 0.4s;
+}
+
+.spark:nth-child(3) {
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-delay: 0.8s;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.instruction {
+    font-size: 1.2em;
+    color: #666;
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.blow-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+.blow-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+}
+
+.blow-btn:active {
+    transform: translateY(0);
+}
+
+.reset-btn {
+    display: block;
+    margin: 20px auto 0;
+    padding: 12px 30px;
+    font-size: 1.1em;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}
+
+.reset-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.reset-btn:active {
+    transform: translateY(0);
+}
+
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #ff6b6b;
+    animation: fall linear forwards;
+}
+
+.confetti:nth-child(2n) {
+    background: #4ecdc4;
+    width: 8px;
+    height: 8px;
+}
+
+.confetti:nth-child(3n) {
+    background: #ffe66d;
+    width: 12px;
+    height: 12px;
+}
+
+.confetti:nth-child(4n) {
+    background: #95e1d3;
+    width: 9px;
+    height: 9px;
+}
+
+.confetti:nth-child(5n) {
+    background: #f38181;
+    width: 11px;
+    height: 11px;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .title {
+        font-size: 2em;
+    }
+    
+    .name {
+        font-size: 1.8em;
+    }
+    
+    .birthday-card {
+        padding: 30px 20px;
+    }
+}
+
